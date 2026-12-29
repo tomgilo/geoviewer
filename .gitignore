@@ -1,0 +1,22 @@
+# Python virtual environment (1.6 GB local only)
+.venv/
+venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime logs
+*.log
+
+# WorkBuddy local project memory / internal metadata
+.workbuddy/
+
+# Editor / OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
