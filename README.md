@@ -24,6 +24,10 @@
 
 文件支持直接拖入主窗口；路径含中文时，TIF 可直接读取，NC/HDF 通过系统 8.3 短路径或临时 ASCII 副本打开，并在退出时清理副本。
 
+## 免安装版（Windows）
+
+无需安装 Python 与依赖库：前往 [Releases](https://github.com/tomgilo/geoviewer/releases) 下载 `GeoViewer_v1.0.0_win64.zip`，解压后双击 `GeoViewer.exe` 即可运行。请保持 `GeoViewer.exe` 与同目录的 `_internal` 文件夹在一起，不要单独移动 exe。
+
 ## 环境要求与安装
 
 - 操作系统：Windows（仅 Windows，启动脚本依赖 `.bat` / `.vbs`）
@@ -34,11 +38,17 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+如需完全复现开发时验证过的依赖版本，改用 `requirements.lock.txt`：
+
+```bash
+.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+```
+
 `smoke_data/` 内含 TIF、NC、HDF4、HDF5 样例文件，可用于安装后的功能验证。
 
 ## 启动方式
 
-双击 `启动应用_qt.bat`（显示控制台与运行日志）；或双击 `启动应用_无窗口.vbs`（无控制台窗口）。也可直接执行：
+双击 `启动应用_qt.bat`（显示控制台与运行日志）；或双击 `启动应用_无窗口.vbs`（无控制台窗口）。两个脚本均按「本地 `.venv` → 系统 Python」顺序解析解释器：若 `.venv` 不存在，会自动回退到 PATH 中的 Python（此时需已安装 `requirements.txt` 中的依赖）。也可直接执行：
 
 ```bash
 .venv\Scripts\python.exe app_qt.py
@@ -55,7 +65,8 @@ python -m venv .venv
 │   ├── loaders.py             # 各格式数据读取与维度解析
 │   └── processing.py          # 重投影、裁剪、分类、计算等处理模块
 ├── smoke_data/                # 格式验证样例数据
-├── requirements.txt           # Python 依赖清单
+├── requirements.txt           # Python 依赖清单（兼容 3.12 / 3.13）
+├── requirements.lock.txt      # 开发验证过的精确版本锁定清单
 ├── GeoViewer-说明书.md         # 完整功能与操作说明书
 ├── 启动应用_qt.bat             # 控制台启动脚本
 └── 启动应用_无窗口.vbs         # 无窗口启动脚本

@@ -12,6 +12,12 @@ __pycache__/
 # Runtime logs
 *.log
 
+# PyInstaller build artifacts (distributed via GitHub Release)
+build/
+dist/
+*.spec
+*.zip
+
 # WorkBuddy local project memory / internal metadata
 .workbuddy/
 
