@@ -1,21 +1,31 @@
 @echo off
-REM GeoViewer Qt launcher v3 - ASCII only (avoids cmd chcp/UTF-8 parsing bug)
+REM GeoViewer Qt launcher v4 - ASCII only (avoids cmd chcp/UTF-8 parsing bug)
+REM Resolution order: local .venv -> system Python on PATH
 
 cd /d "%~dp0"
-
-set "QT_QPA_PLATFORM_PLUGIN_PATH=%~dp0.venv\Lib\site-packages\PySide6\plugins"
 set "PYTHONUTF8=1"
 set "LOG=%~dp0geoviewer_qt_run.log"
-set "PY=%~dp0.venv\Scripts\python.exe"
+set "QT_QPA_PLATFORM_PLUGIN_PATH="
 
-if not exist "%PY%" (
-    echo [ERROR] Python not found: %PY%
+set "PY=%~dp0.venv\Scripts\python.exe"
+if exist "%PY%" (
+    set "QT_QPA_PLATFORM_PLUGIN_PATH=%~dp0.venv\Lib\site-packages\PySide6\plugins"
+) else (
+    set "PY=python"
+)
+
+"%PY%" --version >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] Python not found in .venv or PATH.
+    echo Setup: python -m venv .venv
+    echo         .venv\Scripts\python.exe -m pip install -r requirements.txt
     pause
     exit /b 1
 )
 
 echo ============================================== > "%LOG%"
-echo GeoViewer Qt launcher v3 >> "%LOG%"
+echo GeoViewer Qt launcher v4 >> "%LOG%"
+echo Python: %PY% >> "%LOG%"
 echo %DATE% %TIME% >> "%LOG%"
 "%PY%" --version >> "%LOG%" 2>&1
 "%PY%" -c "import PySide6; print('PySide6', PySide6.__version__)" >> "%LOG%" 2>&1
@@ -32,7 +42,8 @@ if "%RC%"=="0" (
     echo Finished normally. Full log: %LOG%
 ) else (
     echo [FAILED] exit code: %RC%
-    echo Opening log in Notepad - please send the content to the developer.
+    echo Check dependencies: .venv\Scripts\python.exe -m pip install -r requirements.txt
+    echo Opening log in Notepad - please check the traceback.
     start "" notepad "%LOG%"
 )
 pause
